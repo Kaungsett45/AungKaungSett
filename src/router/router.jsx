@@ -1,56 +1,30 @@
-import {
-    createBrowserRouter,
-  
-  } from "react-router-dom";
-import App from "../App";
-import Intro from '../pages/Overall'
-import Blogs from "../Blogs/Blogs"
-import B1 from "../Blogs/Blogsch/B1";
-import B2 from "../Blogs/Blogsch/B2";
-import B3 from "../Blogs/Blogsch/B3";
-import Error from "../component/Error";
+import { createBrowserRouter } from 'react-router-dom'
+import App from '../App'
+import Home from '../pages/Home'
+import NotFound from '../pages/NotFound'
 
-const router = createBrowserRouter(
-  [
-      
-    {
-          path: "*",
-          element:<Error/>
-     }
-    ,
-    {
-      path: "",
-      element: <App />,
-      children: [
-        {
-          path: "/",
-          element: <Intro />,
-        },
-        {
-          path: "blogs",
-          element: <Blogs />,
-        },
-            {
-              path: "blogs/blog-1",
-              element: <B1 />,
-            },
-            {
-              path: "blogs/blog-2",
-              element: <B2 />,
-            },
-            {
-              path: "blogs/blog-3",
-              element: <B3 />,
-            },
-            
+// The notes load only when someone opens them, so the home page ships less.
+const page = (load) => () => load().then((m) => ({ Component: m.default }))
 
-          
-       
-       
-      ],
-    },
-  ],
- 
-);
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <App />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'blogs', lazy: page(() => import('../Blogs/Blogs')) },
+      {
+        path: 'blogs',
+        lazy: page(() => import('../Blogs/PostLayout')),
+        children: [
+          { path: 'blog-1', lazy: page(() => import('../Blogs/Blogsch/B1')) },
+          { path: 'blog-2', lazy: page(() => import('../Blogs/Blogsch/B2')) },
+          { path: 'blog-3', lazy: page(() => import('../Blogs/Blogsch/B3')) },
+        ],
+      },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+])
 
-  export default router;
+export default router

@@ -1,0 +1,14 @@
+{
+  "name": "Aung Kaung Sett — Full Stack Developer",
+  "short_name": "Aung Kaung Sett",
+  "description": "Portfolio of Aung Kaung Sett, a full stack developer in Yangon, Myanmar.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#10707e",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

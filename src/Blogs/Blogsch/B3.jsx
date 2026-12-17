@@ -1,8 +1,6 @@
-import React from 'react'
 
 import { Link } from 'react-router-dom'
 import arrow from '../../../public/arrow.svg';
-import usecount from "../../../public/usecount.svg";
 import bg3 from '../../../public/bg3.svg'
 
 export default function B1() {
@@ -11,8 +9,10 @@ export default function B1() {
       <img
         src={bg3}
         alt="virtual-dom"
-        loading="lazy"
-        className="my-2 w-full rounded-lg px-4 "
+        width="372"
+        height="168"
+       
+        className="my-2 h-auto w-full rounded-lg px-4 "
       />
       <div className="leading-relaxed text-left my-4">
         <p className="px-4">

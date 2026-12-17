@@ -3,594 +3,348 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ *
- * Design tokens
- *
- * Everything visual resolves to a variable here. Change a value once
- * and the whole site follows. Nothing below should hardcode a colour.
+ * Tokens. Every colour on the site resolves to one of these.
  * ------------------------------------------------------------------ */
 
-:root,
-:root[data-theme='light'] {
-  --paper: #fcfcfa; /* page background — warm off-white, not pure white */
-  --ink: #16161a; /* headings, primary text */
-  --ink-muted: #55555e; /* body copy */
-  --ink-faint: #8a8a94; /* metadata, years, captions */
-  /* The original brand teal, kept for anything large or decorative where
-     contrast isn't a legibility concern. */
-  --brand: #1a8b9c;
-  --brand-2: #2da5b8; /* the second stop of the original heading gradient */
-  /* A darker cut of the same hue for small text and links, where the
-     brand teal would fall under 4.5:1 on --paper. */
-  --accent: #10707e;
-  --accent-hover: #0b5661;
-  --accent-wash: #e2f0f2; /* teal fill behind buttons and tags */
-  --on-accent: #ffffff; /* text on a solid teal fill */
-  --selection: #cfe9ed;
-}
-
-:root[data-theme='dark'] {
-  --paper: #101012;
-  --ink: #f3f3f0;
-  --ink-muted: #a6a6ae;
-  --ink-faint: #75757e;
-  --brand: #2da5b8;
-  --brand-2: #6fdcec;
-  --accent: #5ec8d8;
-  --accent-hover: #8adae6;
-  --accent-wash: #16292d;
-  --on-accent: #08191c; /* dark ink on the lighter dark-mode teal */
-  --selection: #1d4a52;
-}
-
 :root {
-  /* The original families, each given one job so they stop competing. */
-  --font-display: 'Raleway', system-ui, sans-serif; /* headings */
-  --font-sans: 'Montserrat', system-ui, sans-serif; /* buttons, UI */
-  --font-body: 'Merriweather Sans', system-ui, sans-serif; /* copy */
-  --font-meta: 'Roboto', system-ui, sans-serif; /* dates, tags, labels */
+  --paper-rgb: 255 255 255;
+  --paper: rgb(var(--paper-rgb));
+  --paper-2: #f0f6f7; /* raised cards, a whisper of the teal */
+  --ink-rgb: 17 20 22;
+  --ink: rgb(var(--ink-rgb));
+  --ink-2: #3d4549; /* body copy */
+  --ink-3: #5f696e; /* meta, captions */
+  --line: rgb(17 20 22 / 0.12);
 
-  /* Fluid type scale. Editorial layouts live or die on the jump between
-     display and body — this keeps that ratio intact at every width. */
-  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.25rem);
-  --text-title: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
-  --text-item: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
-  --text-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
-  --text-meta: 0.8125rem;
-  --text-eyebrow: 0.6875rem;
+  /* Brand teal from the original template. --accent for large fills and
+     lines; --accent-deep behind white text; --accent-ink for small teal
+     text on white. */
+  --accent: #1a8b9c;
+  --accent-deep: #10707e;
+  --accent-ink: #10707e;
+  --on-accent: #ffffff;
 
-  /* Vertical rhythm between major sections. */
-  --space-section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-my: 'Noto Sans Myanmar', 'Myanmar Text', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 
-  /* Horizontal frame. One container rule, not ten breakpoints. */
-  --page-max: 1080px;
-  --prose-max: 62ch;
-  --page-gutter: clamp(1.25rem, 5vw, 4rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page-max: 1320px;
+  --section-space: clamp(6rem, 3rem + 8vw, 11rem);
+
+  color-scheme: light;
 }
 
 /* ------------------------------------------------------------------ *
  * Base
  * ------------------------------------------------------------------ */
 
-* {
-  box-sizing: border-box;
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Touch screens: in-page links glide natively (Lenis handles it on desktop). */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
+/* Lenis drives scrolling; these keep it from fighting the browser. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+html.loading,
+html.menu-open {
+  overflow: hidden;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
   background: var(--paper);
-  color: var(--ink-muted);
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: 1.7;
+  color: var(--ink);
+  font-family: var(--font-sans), var(--font-my);
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--selection);
-  color: var(--ink);
+  background: var(--accent);
+  color: #fff;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 700;
-  margin: 0;
+img,
+video {
+  display: block;
+  max-width: 100%;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-  display: block;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
-/* ------------------------------------------------------------------ *
- * Typographic primitives
- * ------------------------------------------------------------------ */
-
-.display {
-  font-family: var(--font-display);
-  font-size: var(--text-display);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.title {
-  font-family: var(--font-display);
-  font-size: var(--text-title);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-/* Small tracked-out label that opens each section. Teal — this is the
-   brand's main appearance on the page. */
-.eyebrow {
-  font-family: var(--font-meta);
-  font-size: var(--text-eyebrow);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* Same label, but stepped back — for metadata that shouldn't compete
-   with a section heading. */
-.eyebrow-quiet {
-  color: var(--ink-faint);
-}
-
-.meta {
-  font-family: var(--font-meta);
-  font-size: var(--text-meta);
-  font-weight: 500;
-  color: var(--ink-faint);
-  font-variant-numeric: tabular-nums;
-}
-
-.lede {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1rem + 0.95vw, 1.65rem);
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--ink);
-}
-
-.prose {
-  max-width: var(--prose-max);
-}
-
-/* The original section heading: heavy, tracked-out uppercase in the teal
-   gradient. This is the site's most recognisable element — kept as-is,
-   just put on the new type scale. */
-.heading-brand {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 0.95rem + 1.15vw, 1.85rem);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.15;
-  background-image: linear-gradient(100deg, var(--brand), var(--brand-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  width: fit-content;
-}
-
-/* Content sits directly on the page. Grouping comes from spacing and
-   type hierarchy — there are no panels. */
-
-/* ------------------------------------------------------------------ *
- * Layout
- * ------------------------------------------------------------------ */
-
-.page {
-  width: 100%;
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding-inline: var(--page-gutter);
-}
-
-/* ------------------------------------------------------------------ *
- * Components
- * ------------------------------------------------------------------ */
-
-/* Text link with an underline that grows on hover, rather than a
-   colour swap. Reads quieter and more editorial. */
-.link {
-  color: var(--ink);
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 1px;
-  transition: background-size 0.25s ease, color 0.2s ease;
-  padding-bottom: 1px;
-}
-
-.link:hover {
-  color: var(--accent-hover);
-  background-size: 100% 2px;
-}
-
-/* Same idea, but the underline wipes in from the left. Used on lists
-   where every row is a link and a static underline would be noisy. */
-.link-wipe {
-  color: var(--ink);
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0 1px;
-  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.link-wipe:hover,
-a:hover .link-wipe,
-a:focus-visible .link-wipe {
-  background-size: 100% 1px;
-}
-
-/* Block, not pill. Square corners on every interactive surface — the
-   right angles are what tie the buttons, tags and layout together. */
-/* Teal chip. Small enough that the wash reads as a label, not a panel. */
-.tag {
-  font-family: var(--font-meta);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  background: var(--accent-wash);
-  padding: 0.24rem 0.65rem;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-/* Category pill beside a project's year or a job's dates. */
-.category {
-  font-family: var(--font-meta);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-wash);
-  padding: 0.28rem 0.7rem;
-  border-radius: 9999px;
-  white-space: nowrap;
-}
-
-.tag:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-/* Teal throughout — wash fill with teal text, filling solid on hover.
-   Never black. */
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: var(--text-meta);
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--accent);
-  background: var(--accent-wash);
-  padding: 0.55rem 1.15rem;
-  border: 0;
-  cursor: pointer;
-  transition: color 0.18s ease, background-color 0.18s ease;
-}
-
-.button:hover {
-  color: var(--on-accent);
-  background: var(--accent);
-}
-
-/* The primary call to action: solid teal from the start. */
-.button-brand {
-  color: var(--on-accent);
-  background: var(--accent);
-}
-
-.button-brand:hover {
-  color: var(--on-accent);
-  background: var(--accent-hover);
-}
-
-/* ------------------------------------------------------------------ *
- * Org logos
- *
- * These are supplied as wordmarks on white backgrounds, so they get a
- * fixed height and free width rather than being forced into a square.
- * ------------------------------------------------------------------ */
-
-/* Height is per-logo (--logo-h from content.js): a stacked square
-   lockup needs far more height than a wide wordmark to read at the
-   same visual size. */
-.org-logo {
-  height: var(--logo-h, 2rem);
-  width: auto;
-  max-width: 12rem;
-  object-fit: contain;
-  object-position: left;
-  /* Drops the white background into the paper on light backgrounds. */
-  mix-blend-mode: multiply;
-}
-
-/* Multiply would erase the logo against a dark page, so give it back the
-   white plate the artwork assumes. */
-:root[data-theme='dark'] .org-logo {
-  mix-blend-mode: normal;
-  background: #fff;
-  padding: 0.3rem 0.45rem;
-}
-
-/* ------------------------------------------------------------------ *
- * Projects
- *
- * The oversized numeral is the section's identity, so it is sized in vw
- * and survives down to the narrowest phone. Everything under the
- * hover query is enrichment — the layout is already complete without it.
- * ------------------------------------------------------------------ */
-
-.project-number {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(3.25rem, 1.5rem + 8vw, 7rem);
-  font-weight: 800;
-  line-height: 0.82;
-  letter-spacing: -0.05em;
-  background-image: linear-gradient(155deg, var(--brand), var(--brand-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Architecture diagram: tiers hung off a teal rail, with a square node
-   marking each one. Squares, not dots — same block language as the
-   buttons and tags. */
-.stack-diagram {
-  position: relative;
-  padding-left: 1.6rem;
-}
-
-.stack-diagram::before {
-  content: '';
-  position: absolute;
-  left: 0.2rem;
-  top: 0.45rem;
-  bottom: 0.45rem;
-  width: 2px;
-  background: linear-gradient(var(--brand), var(--brand-2));
-  opacity: 0.45;
-}
-
-.stack-tier {
-  position: relative;
-}
-
-.stack-tier + .stack-tier {
-  margin-top: 1.6rem;
-}
-
-.stack-tier::before {
-  content: '';
-  position: absolute;
-  left: -1.6rem;
-  top: 0.3rem;
-  width: 0.6rem;
-  height: 0.6rem;
-  background: var(--brand);
-}
-
-/* A pulse that travels down the rail while the project is hovered. */
-@media (hover: hover) and (pointer: fine) {
-  .stack-diagram::after {
-    content: '';
-    position: absolute;
-    left: 0.2rem;
-    top: 0.45rem;
-    width: 2px;
-    height: 2.5rem;
-    background: linear-gradient(transparent, var(--brand-2), transparent);
-    opacity: 0;
-  }
-
-  .project:hover .stack-diagram::after {
-    animation: stack-pulse 1.6s ease-in-out infinite;
-  }
-}
-
-@keyframes stack-pulse {
+@keyframes drip {
   0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  20%,
-  80% {
-    opacity: 1;
+    transform: translateY(-100%);
   }
   100% {
-    opacity: 0;
-    transform: translateY(calc(100% + 8rem));
-  }
-}
-
-/* Compact request trace — reuses the stack-diagram rail for projects
-   that show "how it works" instead of a screenshot. */
-.request-trace-intro {
-  font-family: var(--font-body);
-  font-size: var(--text-meta);
-  color: var(--ink-muted);
-}
-
-.request-trace-tech {
-  color: var(--ink-faint);
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.request-trace-title {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.request-trace-code {
-  display: inline-block;
-  margin-top: 0.35rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.75rem;
-  color: var(--accent);
-  background: var(--accent-wash);
-  padding: 0.15rem 0.5rem;
-}
-
-/* Teal rule under the title that wipes across on hover. */
-.project-title-rule {
-  display: block;
-  height: 2px;
-  width: 0;
-  margin-top: 0.6rem;
-  background: linear-gradient(90deg, var(--brand), var(--brand-2));
-  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-number {
-    opacity: 0.6;
-    transition: opacity 0.4s ease;
-  }
-
-  .project:hover .project-number {
-    opacity: 1;
-  }
-
-  .project-mockup {
-    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
-    opacity: 0.75;
-  }
-
-  .project:hover .project-mockup {
-    transform: translateY(-6px) scale(1.06);
-    opacity: 1;
-  }
-
-  .project:hover .project-title-rule {
-    width: 3.5rem;
-  }
-}
-
-/* Touch devices get the rule permanently, since it can never wipe in. */
-@media (hover: none), (pointer: coarse) {
-  .project-title-rule {
-    width: 3.5rem;
+    transform: translateY(200%);
   }
 }
 
 /* ------------------------------------------------------------------ *
- * Skill marquee
- *
- * The track holds the icon list twice, so translating it by exactly
- * -50% lands on an identical frame and the loop is seamless.
+ * Shared pieces
  * ------------------------------------------------------------------ */
 
-.marquee {
-  overflow: hidden;
-  /* Fade both edges so icons enter and leave instead of being clipped. */
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 42s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
-  to {
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.5rem;
+    border: 2px solid var(--accent-deep);
+    border-radius: 999px;
+    color: var(--accent-deep);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+  .btn:hover {
+    background: var(--paper-2);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-solid {
+    background: var(--accent-deep);
+    color: var(--on-accent);
+  }
+  .btn-solid:hover {
+    background: #0b5a66;
+  }
+
+  /* Liquid glass: frosted, saturated backdrop with a bright top edge and
+     a soft teal drop shadow so it lifts off white sections too. */
+  .glass {
+    position: relative;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.45));
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      inset 0 -1px 1px rgb(255 255 255 / 0.35),
+      0 0 0 0.5px rgb(17 20 22 / 0.08),
+      0 10px 30px -10px rgb(16 112 126 / 0.35);
+  }
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120% 140% at 20% -20%, rgb(255 255 255 / 0.6), transparent 55%);
+    mix-blend-mode: soft-light;
+  }
+  .glass > * {
+    position: relative;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--accent-ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Underline that wipes out to the right and back in from the left. */
+  .link-slide {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1.5px;
+    padding-bottom: 2px;
+    transition: background-size 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .link-slide:hover {
+    background-size: 0% 1.5px;
+    background-position: 100% 100%;
+  }
+
+  /* Big outlined project number. */
+  .outline-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 2rem + 3vw, 5.5rem);
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+
+  /* iPhone frame. Every size is in cqw so the whole device scales with
+     whatever width it is given. */
+  .iphone {
+    container-type: inline-size;
+    flex-shrink: 0;
+  }
+  .iphone__body {
+    position: relative;
+    padding: 1.3cqw;
+    border-radius: 16.5cqw;
+    background: linear-gradient(140deg, #6b6f73 0%, #2b2e31 22%, #1a1c1e 50%, #34373a 78%, #75797d 100%);
+    box-shadow:
+      inset 0 0 0 0.4cqw rgb(255 255 255 / 0.18),
+      0 2px 0 rgb(255 255 255 / 0.25) inset,
+      0 40px 70px -30px rgb(16 112 126 / 0.6),
+      0 18px 30px -18px rgb(17 20 22 / 0.45);
+  }
+  .iphone__bezel {
+    padding: 2.6cqw;
+    border-radius: 15.2cqw;
+    background: #050506;
+  }
+  .iphone__screen {
+    position: relative;
+    aspect-ratio: 1206 / 2622;
+    overflow: hidden;
+    border-radius: 12.6cqw;
+    background: #fff;
+  }
+  .iphone__screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Faint glass glare across the screen. */
+  .iphone__screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.18) 0%, transparent 32%);
+  }
+  .iphone__island {
+    position: absolute;
+    top: 2.6cqw;
+    left: 50%;
+    width: 29cqw;
+    height: 8.4cqw;
     transform: translateX(-50%);
+    border-radius: 999px;
+    background: #000;
+  }
+  .iphone__btn {
+    position: absolute;
+    width: 1cqw;
+    border-radius: 1cqw;
+    background: linear-gradient(90deg, #2a2d30, #5c6064);
+  }
+  .iphone__btn--action,
+  .iphone__btn--vol-up,
+  .iphone__btn--vol-down {
+    left: -0.7cqw;
+  }
+  .iphone__btn--action {
+    top: 24cqw;
+    height: 8cqw;
+  }
+  .iphone__btn--vol-up {
+    top: 38cqw;
+    height: 14cqw;
+  }
+  .iphone__btn--vol-down {
+    top: 55cqw;
+    height: 14cqw;
+  }
+  .iphone__btn--power {
+    right: -0.7cqw;
+    top: 44cqw;
+    height: 22cqw;
+    background: linear-gradient(270deg, #2a2d30, #5c6064);
+  }
+
+  .browser {
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 30px 70px -30px rgb(16 112 126 / 0.55), 0 0 0 1px var(--line);
+  }
+  .browser__bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+  }
+  .browser__bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgb(16 112 126 / 0.3);
   }
 }
 
-.skill-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 4.5rem;
-  height: 4.5rem;
-  margin-inline: 0.4rem;
-  filter: grayscale(0.5);
-  opacity: 0.7;
-  transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
-}
-
-.skill-icon:hover {
-  filter: grayscale(0);
-  opacity: 1;
-  transform: translateY(-3px);
-}
-
-.skill-icon img {
-  width: 2.1rem;
-  height: 2.1rem;
-  object-fit: contain;
-}
-
 /* ------------------------------------------------------------------ *
- * Motion
+ * Blog posts. The older posts carry their own inline styles; this
+ * gives them a readable measure and the site's type.
  * ------------------------------------------------------------------ */
+
+.post-body {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: var(--ink-2);
+}
+.post-body img {
+  border-radius: 0.9rem;
+}
+/* The old posts end with their own back-arrow; the layout has one. */
+.post-body > div > a[href='/blogs']:last-child {
+  display: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

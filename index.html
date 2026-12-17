@@ -2,73 +2,106 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="google-site-verification"
-      content="J9yl_6DvyAUS0s_cUU91qQjJXS4ldnBKkKExTjIsFho"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="google-site-verification" content="J9yl_6DvyAUS0s_cUU91qQjJXS4ldnBKkKExTjIsFho" />
 
-    <title>Aung Kaung Sett — Full Stack Developer</title>
-    <meta
-      name="description"
-      content="Aung Kaung Sett is a full stack developer in Yangon, Myanmar, building web applications end to end with React, Java and Spring."
-    />
+    <!-- Page-specific tags below are rewritten per route at build time by
+         scripts/seo.mjs (from src/data/content.js). Keep each on one line. -->
+    <title>Aung Kaung Sett — Full Stack Developer in Yangon</title>
+    <meta name="description" content="Aung Kaung Sett is a full stack developer in Yangon, Myanmar, building web and mobile apps end to end with React, Node.js and PostgreSQL — the interface, the API and the data underneath." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Aung Kaung Sett" />
     <link rel="canonical" href="https://aungkaungsett.web.app/" />
-    <link rel="icon" type="image/png" href="/profile3.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Aung Kaung Sett — Full Stack Developer" />
-    <meta
-      property="og:description"
-      content="Full stack developer in Yangon, Myanmar. React on the front, Java and Spring behind it."
-    />
+    <meta property="og:site_name" content="Aung Kaung Sett" />
+    <meta property="og:title" content="Aung Kaung Sett — Full Stack Developer in Yangon" />
+    <meta property="og:description" content="Aung Kaung Sett is a full stack developer in Yangon, Myanmar, building web and mobile apps end to end with React, Node.js and PostgreSQL — the interface, the API and the data underneath." />
     <meta property="og:url" content="https://aungkaungsett.web.app/" />
-    <meta property="og:image" content="https://aungkaungsett.web.app/preview.png" />
+    <meta property="og:image" content="https://aungkaungsett.web.app/work/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aung Kaung Sett — Full Stack Developer" />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aung Kaung Sett — Full Stack Developer in Yangon" />
+    <meta name="twitter:description" content="Aung Kaung Sett is a full stack developer in Yangon, Myanmar, building web and mobile apps end to end with React, Node.js and PostgreSQL — the interface, the API and the data underneath." />
+    <meta name="twitter:image" content="https://aungkaungsett.web.app/work/og-image.png" />
+    <meta name="twitter:image:alt" content="Aung Kaung Sett — Full Stack Developer" />
 
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/work/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#10707e" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Fonts load without blocking the first paint; system fonts show
+         until they arrive (display=swap). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- The original type families, trimmed to the weights actually used
-         rather than loading the full variable ranges. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@400;500;700&family=Montserrat:wght@400;500;600;700&family=Raleway:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Noto+Sans+Myanmar:wght@400;700;800&family=Geist+Mono:wght@400;500&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Noto+Sans+Myanmar:wght@400;700;800&family=Geist+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
+    <link rel="preload" as="image" href="/work/portrait.webp" fetchpriority="high" />
 
-    <!-- Set the theme before first paint so the page never flashes the wrong one. -->
-    <script>
-      (function () {
-        var stored = localStorage.getItem('theme')
-        var dark =
-          stored === 'dark' ||
-          (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-      })()
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://aungkaungsett.web.app/#person",
+            "name": "Aung Kaung Sett",
+            "jobTitle": "Full Stack Developer",
+            "description": "Full stack developer in Yangon, Myanmar, building web and mobile apps with React, Node.js and PostgreSQL.",
+            "url": "https://aungkaungsett.web.app/",
+            "image": "https://aungkaungsett.web.app/work/portrait.webp",
+            "email": "mailto:aungkaungsett999@gmail.com",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Property Seeker Myanmar",
+              "url": "https://www.propertyseekermm.com"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Yangon",
+              "addressCountry": "MM"
+            },
+            "knowsAbout": ["React", "JavaScript", "Node.js", "Express", "PostgreSQL", "MongoDB", "Sequelize", "Tailwind CSS", "Firebase", "FFmpeg", "Java", "Spring", "Mobile app development", "Full stack web development"],
+            "knowsLanguage": ["en", "my"],
+            "sameAs": [
+              "https://github.com/Kaungsett45",
+              "https://www.linkedin.com/in/aung-kaung-sett-4244b721a/",
+              "https://www.instagram.com/rezzwxx",
+              "https://x.com/kau72149604"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aungkaungsett.web.app/#website",
+            "url": "https://aungkaungsett.web.app/",
+            "name": "Aung Kaung Sett",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://aungkaungsett.web.app/#person" }
+          }
+        ]
+      }
     </script>
   </head>
 
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Aung Kaung Sett",
-        "jobTitle": "Full Stack Developer",
-        "url": "https://aungkaungsett.web.app",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Yangon",
-          "addressCountry": "MM"
-        },
-        "sameAs": [
-          "https://github.com/Kaungsett45",
-          "https://www.linkedin.com/in/aung-kaung-sett-4244b721a/"
-        ]
-      }
-    </script>
   </body>
 </html>

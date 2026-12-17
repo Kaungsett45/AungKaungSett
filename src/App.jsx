@@ -1,41 +1,81 @@
-import { useEffect, useState } from 'react'
-import { Outlet } from 'react-router-dom'
-import SiteHeader from './pages/Nav'
-import SiteFooter from './pages/Footer'
-import SplashScreen from './pages/Splashscreen'
+import { useEffect, useRef } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
+import Lenis from 'lenis'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Cursor from './components/Cursor'
+import Loader from './components/Loader'
 
-// Shown once per browser tab. Returning to the site from another page
-// shouldn't make you sit through it again.
-const SPLASH_KEY = 'splash-seen'
-
-export default function App() {
-  const [showSplash, setShowSplash] = useState(
-    () => !sessionStorage.getItem(SPLASH_KEY)
-  )
+// Smooth, weighted scrolling for mouse and trackpad. Touch screens keep the
+// phone's own momentum scrolling, which is already smooth and costs nothing;
+// in-page links there glide through CSS scroll-behavior instead.
+// Skipped for anyone who asks for reduced motion.
+function useSmoothScroll() {
+  const lenis = useRef(null)
 
   useEffect(() => {
-    if (!showSplash) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    const l = new Lenis({ lerp: 0.1, smoothWheel: true })
+    lenis.current = l
+    let raf = requestAnimationFrame(function loop(t) {
+      l.raf(t)
+      raf = requestAnimationFrame(loop)
+    })
 
-    const timer = setTimeout(() => {
-      sessionStorage.setItem(SPLASH_KEY, '1')
-      setShowSplash(false)
-    }, 1100)
+    // In-page links glide instead of jumping.
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href^="#"]')
+      if (!a) return
+      const target = a.getAttribute('href') === '#top' ? 0 : document.querySelector(a.getAttribute('href'))
+      if (target === null) return
+      e.preventDefault()
+      l.scrollTo(target, { offset: 0, duration: 1.4 })
+    }
+    document.addEventListener('click', onClick)
 
-    return () => clearTimeout(timer)
-  }, [showSplash])
+    return () => {
+      cancelAnimationFrame(raf)
+      document.removeEventListener('click', onClick)
+      l.destroy()
+      lenis.current = null
+    }
+  }, [])
+
+  return lenis
+}
+
+// Route changes start at the top, unless they point at a section.
+function useScrollOnNavigate(lenis) {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    const el = hash ? document.getElementById(hash.slice(1)) : null
+    if (lenis.current) lenis.current.scrollTo(el ?? 0, { immediate: !el })
+    else if (el) el.scrollIntoView({ behavior: 'smooth' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash, lenis])
+}
+
+export default function App() {
+  const lenis = useSmoothScroll()
+  useScrollOnNavigate(lenis)
 
   return (
-    <>
-      {showSplash && <SplashScreen />}
-
-      <div id="top" className="min-h-screen">
-        <SiteHeader />
-
-        <main id="main" className="page">
-          <Outlet />
-          <SiteFooter />
-        </main>
-      </div>
-    </>
+    <div id="top">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent-deep focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <Loader />
+      <Cursor />
+      <Header />
+      <main id="main">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
   )
 }

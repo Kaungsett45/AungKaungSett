@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The pasoe check from the site, as a tile. -->
+  <defs>
+    <clipPath id="r"><rect width="64" height="64" rx="14" /></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#1a8b9c" />
+    <g fill="#ffffff" fill-opacity="0.28">
+      <rect x="6" width="8" height="64" /><rect x="34" width="8" height="64" />
+      <rect y="6" width="64" height="8" /><rect y="34" width="64" height="8" />
+    </g>
+    <g fill="#08282e" fill-opacity="0.35">
+      <rect x="22" width="6" height="64" /><rect x="50" width="6" height="64" />
+      <rect y="22" width="64" height="6" /><rect y="50" width="64" height="6" />
+    </g>
+  </g>
+</svg>

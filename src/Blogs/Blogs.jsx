@@ -1,40 +1,43 @@
-import React from 'react'
-            
-import { Outlet ,NavLink } from 'react-router-dom'
-import jsimg from '../../public/reactvirtual.svg'
-import view from '../../public/view.svg'
-import reuse from '../../public/Reusest.svg'
-import bg3 from '../../public/bg3.svg'
 import { Link } from 'react-router-dom'
+import Reveal from '../components/Reveal'
+import SplitWords from '../components/SplitWords'
+import { notesPage, posts } from '../data/content'
+import { usePageMeta } from '../lib/seo'
+
 export default function Blogs() {
+  usePageMeta({ ...notesPage, path: '/blogs' })
   return (
-    <>
-    <div className='md:grid md:grid-cols-2'>
-        <div className='mx-4 my-2 border-2  shadow-lg backdrop-blur-sm rounded-lg drop-shadow-2xl px-2 min-h-[26vh]'>
-              <img src={jsimg} alt="" className='my-2 w-full rounded-lg' />
-                 
-              <div className='flex items-center justify-between mx-2 my-1'>
-                   <p className='font-mari text-xs'>6-Aug-24</p>
-                  <Link to="blog-1" className='bg-[#1A8B9C] px-4 py-1 text-white rounded-full font-mari'>Read</Link>
+    <section className="wrap pb-section pt-32 md:pt-40">
+      <p className="mono text-accent-ink">Notes · written in Burmese</p>
+      <h1 className="display mt-4 text-[clamp(3rem,1rem+7vw,7rem)]">
+        <SplitWords text="Notes on React" />
+      </h1>
+      <p className="mt-6 max-w-[48ch] text-lg text-ink-2">
+        Short explainers for developers starting out, written in Burmese.
+      </p>
+
+      <ul className="mt-14 grid gap-6 md:grid-cols-3">
+        {posts.map((p, i) => (
+          <Reveal as="li" key={p.slug} delay={i * 0.08}>
+            <Link
+              to={p.slug}
+              className="group flex h-full flex-col overflow-hidden rounded-3xl bg-paper-2 no-underline transition-transform duration-500 hover:-translate-y-1.5"
+            >
+              <div className="overflow-hidden">
+                <img src={p.image} alt="" loading="lazy" className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
-        </div>
-        <div className='mx-4 my-2 border-2  shadow-lg backdrop-blur-sm rounded-lg drop-shadow-2xl px-2 min-h-[26vh]'>
-              <img src={reuse} alt="" className='my-2 w-full rounded-lg' />
-                 
-              <div className='flex items-center justify-between mx-2 my-1'>
-                  <p className='font-mari text-xs'>11-Aug-24</p>  
-                  <Link to="blog-2" className='bg-[#1A8B9C] px-4 py-1 text-white rounded-full font-mari'>Read</Link>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="mono text-ink-3">{p.date}</p>
+                <h2 className="mt-3 font-my text-xl font-bold leading-[1.7]" lang="my">
+                  {p.titleMy}
+                </h2>
+                <p className="mt-1 text-ink-3">{p.title}</p>
+                <span className="link-slide mt-auto self-start pt-5 font-semibold text-accent-ink">Read →</span>
               </div>
-        </div>
-        <div className='mx-4 my-2 border-2  shadow-lg backdrop-blur-sm rounded-lg drop-shadow-2xl px-2 min-h-[26vh]'>
-              <img src={bg3} alt="" className='my-2 w-full rounded-lg' />
-                 
-              <div className='flex items-center justify-between mx-2 my-1'>
-                  <p className='font-mari text-xs'>20-Aug-24</p>  
-                  <Link to="blog-3" className='bg-[#1A8B9C] px-4 py-1 text-white rounded-full font-mari'>Read</Link>
-              </div>
-        </div>
-    </div>
-    </>
+            </Link>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
   )
 }

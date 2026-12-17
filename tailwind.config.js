@@ -1,46 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 
-// Tailwind reads from the CSS variables in index.css so that light and dark
-// resolve at runtime. Adding a colour means adding a token there, not here.
+// Colours come from the CSS variables in src/index.css. Add a token
+// there, then map it here.
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  darkMode: ['class', '[data-theme="dark"]'],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        paper: 'var(--paper)',
-        ink: {
-          DEFAULT: 'var(--ink)',
-          muted: 'var(--ink-muted)',
-          faint: 'var(--ink-faint)',
-        },
-        accent: {
-          DEFAULT: 'var(--accent)',
-          hover: 'var(--accent-hover)',
-          wash: 'var(--accent-wash)',
-        },
+        paper: { DEFAULT: 'rgb(var(--paper-rgb) / <alpha-value>)', 2: 'var(--paper-2)' },
+        ink: { DEFAULT: 'rgb(var(--ink-rgb) / <alpha-value>)', 2: 'var(--ink-2)', 3: 'var(--ink-3)' },
+        line: 'var(--line)',
+        accent: { DEFAULT: 'var(--accent)', deep: 'var(--accent-deep)', ink: 'var(--accent-ink)' },
+        'on-accent': 'var(--on-accent)',
       },
       fontFamily: {
-        display: 'var(--font-display)',
         sans: 'var(--font-sans)',
-        body: 'var(--font-body)',
-        meta: 'var(--font-meta)',
-      },
-      fontSize: {
-        eyebrow: 'var(--text-eyebrow)',
-        meta: 'var(--text-meta)',
-        body: 'var(--text-body)',
-        item: 'var(--text-item)',
-        title: 'var(--text-title)',
-        display: 'var(--text-display)',
+        display: 'var(--font-display)',
+        my: 'var(--font-my)',
+        mono: 'var(--font-mono)',
       },
       spacing: {
-        section: 'var(--space-section)',
-        gutter: 'var(--page-gutter)',
-      },
-      maxWidth: {
-        page: 'var(--page-max)',
-        prose: 'var(--prose-max)',
+        section: 'var(--section-space)',
+        gutter: 'var(--gutter)',
       },
     },
   },
